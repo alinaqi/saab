@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "claim",
+  "id": "CLM.EXAMPLE",
+  "statement": "Synthetic rule: insufficient points rejected",
+  "semantic_type": "behavior",
+  "scope": {
+    "capability_refs": [
+      "CAP.REDEEM"
+    ],
+    "roles": [
+      "employee"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "environment": "synthetic-staging",
+    "source_version": "example-only",
+    "tenant_scope": "fixture-tenant",
+    "configuration": "synthetic profile"
+  },
+  "epistemic_status": "observed",
+  "confidence_rationale": "Illustrative fixture demonstrating schema; not empirical proof",
+  "evidence_refs": [
+    "EVD.EXAMPLE"
+  ],
+  "conflict_refs": [],
+  "criticality": "critical",
+  "reviewed_at": "2026-12-16T00:00:00Z"
+}

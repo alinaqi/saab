@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "scenario",
+  "id": "SCN.EXAMPLE",
+  "title": "Synthetic boundary",
+  "requirement_refs": [
+    "REQ.EXAMPLE"
+  ],
+  "scope": {
+    "capability_refs": [
+      "CAP.REDEEM"
+    ],
+    "roles": [
+      "employee"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "environment": "synthetic-staging",
+    "source_version": "example-only",
+    "tenant_scope": "fixture-tenant",
+    "configuration": "synthetic profile"
+  },
+  "visibility": "visible",
+  "contract_kind": "as-is",
+  "criticality": "critical",
+  "fixture_refs": [
+    "FIX.EXAMPLE"
+  ],
+  "preconditions": [
+    "balance=499"
+  ],
+  "steps": [
+    {
+      "action": "request redemption",
+      "inputs": {
+        "cost": 500
+      },
+      "expected": "rejected"
+    }
+  ],
+  "expected_result": "rejection",
+  "expected_side_effects": [
+    "no debit"
+  ],
+  "cleanup": "restore synthetic state",
+  "oracle": {
+    "type": "reference-baseline",
+    "refs": [
+      "EVD.EXAMPLE"
+    ],
+    "normalization": [],
+    "tolerance": "exact semantic rejection"
+  },
+  "status": "candidate",
+  "author_role": "extractor"
+}

@@ -1,0 +1,458 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "release-overlay"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "freeze_receipt_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "blueprint_package_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "profile_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "holdout_commitment_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "candidate_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "assurance_tier": {
+      "enum": [
+        "MINIMUM_PILOT",
+        "FULL_CERTIFICATION"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "PILOT_PASS",
+        "PILOT_REJECTED",
+        "CERTIFIED",
+        "REJECTED",
+        "BLOCKED"
+      ]
+    },
+    "earned_readiness": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension_ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "planned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "passed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blocked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unexecuted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unqualified": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "planned",
+              "passed",
+              "failed",
+              "blocked",
+              "unexecuted",
+              "unqualified",
+              "excluded"
+            ],
+            "additionalProperties": false
+          },
+          "ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "gate_status": {
+            "enum": [
+              "pass",
+              "fail",
+              "blocked",
+              "not-applicable"
+            ]
+          }
+        },
+        "required": [
+          "dimension_ref",
+          "counts",
+          "ratio",
+          "gate_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "heldout": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "object",
+          "properties": {
+            "planned": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "passed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unexecuted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unqualified": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "planned",
+            "passed",
+            "failed",
+            "blocked",
+            "unexecuted",
+            "unqualified",
+            "excluded"
+          ],
+          "additionalProperties": false
+        },
+        "independently_authored_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_passes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "meets_minimum": {
+          "type": "boolean"
+        },
+        "gate_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked",
+            "not-applicable"
+          ]
+        }
+      },
+      "required": [
+        "counts",
+        "independently_authored_groups",
+        "required_passes",
+        "meets_minimum",
+        "gate_status"
+      ],
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "blocked",
+              "not-applicable"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "diagnostic_fidelity": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reproducibility": {
+      "enum": [
+        "not-assessed",
+        "repeat-assessed",
+        "cross-agent-demonstrated-pilot",
+        "cross-agent-demonstrated-certified",
+        "cross-stack-demonstrated"
+      ]
+    },
+    "excluded_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "audit_evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "distribution": {
+      "const": "post-build-overlay-not-builder-input"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "freeze_receipt_ref",
+    "blueprint_package_digest",
+    "profile_ref",
+    "profile_digest",
+    "holdout_commitment_ref",
+    "candidate_digest",
+    "assurance_tier",
+    "verdict",
+    "earned_readiness",
+    "dimensions",
+    "heldout",
+    "gates",
+    "diagnostic_fidelity",
+    "reproducibility",
+    "excluded_scope",
+    "limitations",
+    "audit_evidence_ref",
+    "issuer",
+    "issued_at",
+    "distribution"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/sbes/core/1.0.0/release-overlay.schema.json",
+  "title": "SBES core release-overlay",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assurance_tier": {
+            "const": "MINIMUM_PILOT"
+          }
+        },
+        "required": [
+          "assurance_tier"
+        ]
+      },
+      "then": {
+        "properties": {
+          "earned_readiness": {
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "verdict": {
+            "enum": [
+              "PILOT_PASS",
+              "PILOT_REJECTED",
+              "BLOCKED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assurance_tier": {
+            "const": "FULL_CERTIFICATION"
+          }
+        },
+        "required": [
+          "assurance_tier"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "CERTIFIED",
+              "REJECTED",
+              "BLOCKED"
+            ]
+          }
+        },
+        "required": [
+          "signature_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "earned_readiness": {
+            "const": "L4"
+          }
+        },
+        "required": [
+          "earned_readiness"
+        ]
+      },
+      "then": {
+        "properties": {
+          "assurance_tier": {
+            "const": "FULL_CERTIFICATION"
+          },
+          "verdict": {
+            "const": "CERTIFIED"
+          },
+          "heldout": {
+            "properties": {
+              "meets_minimum": {
+                "const": true
+              },
+              "gate_status": {
+                "const": "pass"
+              }
+            }
+          },
+          "gates": {
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pass",
+                    "not-applicable"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "signature_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "CERTIFIED"
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "earned_readiness": {
+            "const": "L4"
+          }
+        }
+      }
+    }
+  ]
+}

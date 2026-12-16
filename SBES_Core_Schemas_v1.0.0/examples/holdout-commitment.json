@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "holdout-commitment",
+  "id": "HOLD.EXAMPLE",
+  "profile_ref": "PRO.EXAMPLE",
+  "precommit_contract_digest": "sha256:e362fcd36ee8fb2396082876d8c2d1919cba942529aa4b510235ccd424f209b4",
+  "profile_digest": "sha256:319f958cb0a1fb646dbc4130a724df30abab9a2519c729e611ba7d3ac6c660bc",
+  "salted_private_suite_commitment": "sha256:853a20a103a9adf045a3c01c4db63aef06e6f9d098b1c3fd53895b478ba7b3a3",
+  "commitment_algorithm": "sha256-nonce-and-index-v1",
+  "independent_verifier_id": "VER.EXAMPLE",
+  "assurance_tier": "MINIMUM_PILOT",
+  "frozen_at": "2026-12-16T00:00:00Z",
+  "status": "sealed",
+  "audience": "builder-safe-commitment-only",
+  "reporting_policy": "aggregate-no-private-case-details"
+}

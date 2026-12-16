@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "evidence",
+  "id": "EVD.EXAMPLE",
+  "source_type": "runtime-api",
+  "safe_locator": "synthetic locator",
+  "source_version": "example-only",
+  "scope": {
+    "capability_refs": [
+      "CAP.REDEEM"
+    ],
+    "roles": [
+      "employee"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "environment": "synthetic-staging",
+    "source_version": "example-only",
+    "tenant_scope": "fixture-tenant",
+    "configuration": "synthetic profile"
+  },
+  "captured_at": "2026-12-16T00:00:00Z",
+  "observation": "Hypothetical insufficient-points result (not a real observation)",
+  "authorization_ref": "AUTH.EXAMPLE",
+  "classification": "builder-safe",
+  "redaction_status": "no-sensitive-data",
+  "digest": "sha256:813032772c0fb51652f45a8c4b37f8c9c71c64d36d2506c2ce9f87e49a57ed5d"
+}

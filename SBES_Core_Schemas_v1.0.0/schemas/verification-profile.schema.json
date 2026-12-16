@@ -1,0 +1,263 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "verification-profile"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assurance_tier": {
+      "enum": [
+        "MINIMUM_PILOT",
+        "FULL_CERTIFICATION"
+      ]
+    },
+    "contract_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "capability_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "capability_refs",
+        "roles",
+        "platforms",
+        "environment",
+        "source_version",
+        "tenant_scope",
+        "configuration"
+      ],
+      "additionalProperties": false
+    },
+    "critical_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "applicable": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "planned_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minimum_pass_ratio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "diagnostic_weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hard_gate": {
+            "type": "boolean"
+          },
+          "exclusion_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "applicable",
+          "description",
+          "planned_units",
+          "minimum_pass_ratio",
+          "diagnostic_weight",
+          "hard_gate",
+          "exclusion_reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "fidelity_policy": {
+      "const": "diagnostic-only"
+    },
+    "holdout_policy": {
+      "type": "object",
+      "properties": {
+        "min_groups": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1,
+          "exclusiveMaximum": 1
+        },
+        "pass_floor": {
+          "type": "number",
+          "minimum": 0.95,
+          "maximum": 1
+        },
+        "independent_author_min_groups": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "independent_author_min_share": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "min_groups",
+        "share",
+        "pass_floor",
+        "independent_author_min_groups",
+        "independent_author_min_share"
+      ],
+      "additionalProperties": false
+    },
+    "exclusion_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "oracle_tolerance_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_grouping_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_gate_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "baseline_experiment_required": {
+      "type": "boolean"
+    },
+    "frozen_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "version",
+    "assurance_tier",
+    "contract_digest",
+    "scope",
+    "critical_requirements",
+    "dimensions",
+    "fidelity_policy",
+    "holdout_policy",
+    "exclusion_policy",
+    "oracle_tolerance_policy",
+    "test_grouping_policy",
+    "required_gate_refs",
+    "baseline_experiment_required",
+    "frozen_at"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/sbes/core/1.0.0/verification-profile.schema.json",
+  "title": "SBES core verification-profile",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assurance_tier": {
+            "const": "MINIMUM_PILOT"
+          }
+        },
+        "required": [
+          "assurance_tier"
+        ]
+      },
+      "then": {
+        "properties": {
+          "baseline_experiment_required": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

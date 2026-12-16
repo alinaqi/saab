@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "manifest",
+  "id": "BP.EXAMPLE",
+  "blueprint_revision": "example",
+  "standard_version": "2.1",
+  "baseline": {
+    "source_ref": "synthetic",
+    "source_version": "example-only",
+    "observed_from": "2026-12-16T00:00:00Z",
+    "observed_to": "2026-12-16T00:00:00Z"
+  },
+  "authorization_ref": "AUTH.EXAMPLE",
+  "scope": {
+    "capability_refs": [
+      "CAP.REDEEM"
+    ],
+    "roles": [
+      "employee"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "environment": "synthetic-staging",
+    "source_version": "example-only",
+    "tenant_scope": "fixture-tenant",
+    "configuration": "synthetic profile"
+  },
+  "input_modes": [
+    {
+      "capability_ref": "CAP.REDEEM",
+      "mode": "white-box",
+      "source_ref": "synthetic"
+    }
+  ],
+  "rights_classification": "internal-authorized",
+  "prebuild_readiness": "L1",
+  "artifacts": [
+    {
+      "path": "claim.json",
+      "digest": "sha256:db2b45afeca093c5fedb12e611140319da01291add5f95cc9c7651954e7121f8",
+      "classification": "builder-visible",
+      "media_type": "application/json"
+    },
+    {
+      "path": "requirement.json",
+      "digest": "sha256:44a8a8226a68a014bb609b2b2a3181b5a7214db80d64ce71c2d6daca150dfbe5",
+      "classification": "builder-visible",
+      "media_type": "application/json"
+    },
+    {
+      "path": "scenario.json",
+      "digest": "sha256:7275ee48d27cebc55b62350c47b6402bb2da52601736ea5ed45edf799112db8f",
+      "classification": "builder-visible",
+      "media_type": "application/json"
+    },
+    {
+      "path": "test-projection.json",
+      "digest": "sha256:d669001b6713129e1d20b5b639057d691188a71f36dae4d9c0805d1958d16466",
+      "classification": "builder-visible",
+      "media_type": "application/json"
+    },
+    {
+      "path": "verification-profile.json",
+      "digest": "sha256:319f958cb0a1fb646dbc4130a724df30abab9a2519c729e611ba7d3ac6c660bc",
+      "classification": "builder-visible",
+      "media_type": "application/json"
+    },
+    {
+      "path": "holdout-commitment.json",
+      "digest": "sha256:ce1c6ad8068ad9429af795009f43a417d18220186f47f7e6edad88e97d9796e0",
+      "classification": "builder-visible",
+      "media_type": "application/json"
+    }
+  ],
+  "tool_provenance": [
+    {
+      "name": "schema-fixture",
+      "version": "1.0.0"
+    }
+  ],
+  "profile_ref": "PRO.EXAMPLE",
+  "holdout_commitment_ref": "HOLD.EXAMPLE"
+}

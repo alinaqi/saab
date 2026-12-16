@@ -1,0 +1,185 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "authorization-manifest"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "capability_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "capability_refs",
+        "roles",
+        "platforms",
+        "environment",
+        "source_version",
+        "tenant_scope",
+        "configuration"
+      ],
+      "additionalProperties": false
+    },
+    "allowed_operations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "read",
+          "synthetic-create",
+          "synthetic-update",
+          "synthetic-cleanup",
+          "run-approved-tests",
+          "observe-network",
+          "mutate-isolated-fixture",
+          "independent-rebuild",
+          "publish-approved"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "allowed_origins": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "allowed_apps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "max_actions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "synthetic_data_required": {
+      "const": true
+    },
+    "state_changes_require_approval": {
+      "const": true
+    },
+    "retention_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "redaction_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "owner",
+    "approver",
+    "approval_ref",
+    "audience",
+    "source_ref",
+    "source_version",
+    "scope",
+    "allowed_operations",
+    "allowed_origins",
+    "allowed_apps",
+    "max_actions",
+    "synthetic_data_required",
+    "state_changes_require_approval",
+    "retention_policy",
+    "redaction_policy",
+    "created_at",
+    "expires_at"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/sbes/core/1.0.0/authorization-manifest.schema.json",
+  "title": "SBES core authorization-manifest"
+}

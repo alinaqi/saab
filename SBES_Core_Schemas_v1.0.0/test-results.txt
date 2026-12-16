@@ -1,0 +1,26 @@
+test_10_of_10_holdout_meets_gate_but_other_gate_blocks (test_schemas.Core.test_10_of_10_holdout_meets_gate_but_other_gate_blocks) ... ok
+test_9_of_10_cannot_pass (test_schemas.Core.test_9_of_10_cannot_pass) ... ok
+test_all_schema_examples (test_schemas.Core.test_all_schema_examples) ... ok
+test_corroboration_requires_two_evidence_ids (test_schemas.Core.test_corroboration_requires_two_evidence_ids) ... ok
+test_diagnostic_only (test_schemas.Core.test_diagnostic_only) ... ok
+test_full_certification_requires_signature (test_schemas.Core.test_full_certification_requires_signature) ... ok
+test_invalid_digest (test_schemas.Core.test_invalid_digest) ... ok
+test_manifest_cannot_assert_l4 (test_schemas.Core.test_manifest_cannot_assert_l4) ... ok
+test_manifest_postbuild_overlay_rejected (test_schemas.Core.test_manifest_postbuild_overlay_rejected) ... ok
+test_minimum_holdout_scope (test_schemas.Core.test_minimum_holdout_scope) ... ok
+test_minimum_verifier_authorship (test_schemas.Core.test_minimum_verifier_authorship) ... ok
+test_missing_claim_provenance (test_schemas.Core.test_missing_claim_provenance) ... ok
+test_no_circular_commitment_field (test_schemas.Core.test_no_circular_commitment_field) ... ok
+test_no_corrupted_artifact_digest (test_schemas.Core.test_no_corrupted_artifact_digest) ... ok
+test_no_denominator_change (test_schemas.Core.test_no_denominator_change) ... ok
+test_no_retroactive_overlay_binding (test_schemas.Core.test_no_retroactive_overlay_binding) ... ok
+test_pilot_cannot_award_l4 (test_schemas.Core.test_pilot_cannot_award_l4) ... ok
+test_pilot_cannot_claim_certified (test_schemas.Core.test_pilot_cannot_claim_certified) ... ok
+test_private_artifact_rejected (test_schemas.Core.test_private_artifact_rejected) ... ok
+test_prose_baseline_required_pilot (test_schemas.Core.test_prose_baseline_required_pilot) ... ok
+test_unknown_claim_status (test_schemas.Core.test_unknown_claim_status) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.155s
+
+OK

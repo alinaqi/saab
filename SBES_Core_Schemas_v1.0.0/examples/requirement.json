@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "requirement",
+  "id": "REQ.EXAMPLE",
+  "scope": {
+    "capability_refs": [
+      "CAP.REDEEM"
+    ],
+    "roles": [
+      "employee"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "environment": "synthetic-staging",
+    "source_version": "example-only",
+    "tenant_scope": "fixture-tenant",
+    "configuration": "synthetic profile"
+  },
+  "capability_refs": [
+    "CAP.REDEEM"
+  ],
+  "obligation": "MUST",
+  "statement": "Reject insufficient points in synthetic fixture",
+  "actor": "employee",
+  "trigger": "request redemption",
+  "preconditions": [
+    "active reward"
+  ],
+  "expected_outcome": "reject",
+  "exceptions_and_recovery": [
+    "preserve balance"
+  ],
+  "claim_refs": [
+    "CLM.EXAMPLE"
+  ],
+  "scenario_refs": [
+    "SCN.EXAMPLE"
+  ],
+  "criticality": "critical",
+  "contract_kind": "as-is",
+  "status": "approved"
+}

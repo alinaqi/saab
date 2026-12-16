@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "verification-profile",
+  "id": "PRO.EXAMPLE",
+  "version": "example",
+  "assurance_tier": "MINIMUM_PILOT",
+  "contract_digest": "sha256:e362fcd36ee8fb2396082876d8c2d1919cba942529aa4b510235ccd424f209b4",
+  "scope": {
+    "capability_refs": [
+      "CAP.REDEEM"
+    ],
+    "roles": [
+      "employee"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "environment": "synthetic-staging",
+    "source_version": "example-only",
+    "tenant_scope": "fixture-tenant",
+    "configuration": "synthetic profile"
+  },
+  "critical_requirements": [
+    "REQ.EXAMPLE"
+  ],
+  "dimensions": [
+    {
+      "id": "C",
+      "applicable": true,
+      "description": "synthetic behavioral groups",
+      "planned_units": 50,
+      "minimum_pass_ratio": 0.95,
+      "diagnostic_weight": 1.0,
+      "hard_gate": true,
+      "exclusion_reason": null
+    }
+  ],
+  "fidelity_policy": "diagnostic-only",
+  "holdout_policy": {
+    "min_groups": 10,
+    "share": 0.2,
+    "pass_floor": 0.95,
+    "independent_author_min_groups": 2,
+    "independent_author_min_share": 0.2
+  },
+  "exclusion_policy": "freeze before build",
+  "oracle_tolerance_policy": "semantic outcomes",
+  "test_grouping_policy": "scenario groups",
+  "required_gate_refs": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10"
+  ],
+  "baseline_experiment_required": true,
+  "frozen_at": "2026-12-16T00:00:00Z"
+}

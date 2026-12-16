@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "release-overlay",
+  "id": "OVERLAY.EXAMPLE",
+  "freeze_receipt_ref": "FREEZE.EXAMPLE",
+  "blueprint_package_digest": "sha256:515494598b20f6ac2d67f5bee39f00b40105c269e9bb8b2bbb29ba99f5f263f1",
+  "profile_ref": "PRO.EXAMPLE",
+  "profile_digest": "sha256:319f958cb0a1fb646dbc4130a724df30abab9a2519c729e611ba7d3ac6c660bc",
+  "holdout_commitment_ref": "HOLD.EXAMPLE",
+  "candidate_digest": "sha256:3fc185232d6d72250eb33ab3a067de32768c2a9c3c4cccf4d3a9f5cc8b8d3e10",
+  "assurance_tier": "MINIMUM_PILOT",
+  "verdict": "PILOT_REJECTED",
+  "earned_readiness": "L1",
+  "dimensions": [
+    {
+      "dimension_ref": "C",
+      "counts": {
+        "planned": 50,
+        "passed": 48,
+        "failed": 2,
+        "blocked": 0,
+        "unexecuted": 0,
+        "unqualified": 0,
+        "excluded": 0
+      },
+      "ratio": 0.96,
+      "gate_status": "pass"
+    }
+  ],
+  "heldout": {
+    "counts": {
+      "planned": 10,
+      "passed": 9,
+      "failed": 1,
+      "blocked": 0,
+      "unexecuted": 0,
+      "unqualified": 0,
+      "excluded": 0
+    },
+    "independently_authored_groups": 2,
+    "required_passes": 10,
+    "meets_minimum": true,
+    "gate_status": "fail"
+  },
+  "gates": [
+    {
+      "id": "G0",
+      "status": "pass",
+      "summary": "Example only"
+    },
+    {
+      "id": "G7",
+      "status": "blocked",
+      "summary": "No real reference executed"
+    }
+  ],
+  "diagnostic_fidelity": 0.96,
+  "reproducibility": "not-assessed",
+  "excluded_scope": [
+    "all actual software"
+  ],
+  "limitations": [
+    "synthetic rejected example; not real evaluation"
+  ],
+  "audit_evidence_ref": "example-only",
+  "issuer": "synthetic verifier",
+  "issued_at": "2026-12-16T00:00:00Z",
+  "distribution": "post-build-overlay-not-builder-input"
+}

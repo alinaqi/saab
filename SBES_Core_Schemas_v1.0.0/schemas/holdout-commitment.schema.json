@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "holdout-commitment"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "profile_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "precommit_contract_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "salted_private_suite_commitment": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "commitment_algorithm": {
+      "const": "sha256-nonce-and-index-v1"
+    },
+    "independent_verifier_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "assurance_tier": {
+      "enum": [
+        "MINIMUM_PILOT",
+        "FULL_CERTIFICATION"
+      ]
+    },
+    "frozen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "sealed",
+        "retired"
+      ]
+    },
+    "audience": {
+      "const": "builder-safe-commitment-only"
+    },
+    "reporting_policy": {
+      "const": "aggregate-no-private-case-details"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "profile_ref",
+    "precommit_contract_digest",
+    "profile_digest",
+    "salted_private_suite_commitment",
+    "commitment_algorithm",
+    "independent_verifier_id",
+    "assurance_tier",
+    "frozen_at",
+    "status",
+    "audience",
+    "reporting_policy"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/sbes/core/1.0.0/holdout-commitment.schema.json",
+  "title": "SBES core holdout-commitment"
+}

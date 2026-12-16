@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "freeze-receipt",
+  "id": "FREEZE.EXAMPLE",
+  "profile_ref": "PRO.EXAMPLE",
+  "profile_digest": "sha256:319f958cb0a1fb646dbc4130a724df30abab9a2519c729e611ba7d3ac6c660bc",
+  "blueprint_package_digest": "sha256:515494598b20f6ac2d67f5bee39f00b40105c269e9bb8b2bbb29ba99f5f263f1",
+  "holdout_commitment_ref": "HOLD.EXAMPLE",
+  "commitment_artifact_digest": "sha256:ce1c6ad8068ad9429af795009f43a417d18220186f47f7e6edad88e97d9796e0",
+  "package_index_algorithm": "sha256-canonical-index-v1",
+  "independent_verifier_id": "VER.EXAMPLE",
+  "frozen_at": "2026-12-16T00:00:00Z",
+  "assurance_tier": "MINIMUM_PILOT",
+  "custody_evidence_ref": "synthetic-example-not-real-sealing",
+  "git_revision": "synthetic-example-not-real-git"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "test-projection",
+  "id": "TEST.EXAMPLE",
+  "scenario_refs": [
+    "SCN.EXAMPLE"
+  ],
+  "requirement_refs": [
+    "REQ.EXAMPLE"
+  ],
+  "profile_ref": "PRO.EXAMPLE",
+  "fixture_refs": [
+    "FIX.EXAMPLE"
+  ],
+  "oracle_refs": [
+    "EVD.EXAMPLE"
+  ],
+  "visibility": "visible",
+  "contract_kind": "as-is",
+  "runner": "hypothetical",
+  "runner_version": "0.0.0",
+  "generator_version": "0.0.0",
+  "target_adapter": "synthetic",
+  "artifact_path": "assurance/tests/visible/fixture.test",
+  "artifact_digest": "sha256:6ab7b41dc5b796f22ae162085194217e3e208316e2548caf861d6d6a36de421c",
+  "reviewer": "synthetic reviewer",
+  "qualification_status": "candidate",
+  "mutation_status": "not-assessed",
+  "criticality": "critical"
+}

@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "freeze-receipt"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "profile_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "blueprint_package_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "holdout_commitment_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "commitment_artifact_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "package_index_algorithm": {
+      "const": "sha256-canonical-index-v1"
+    },
+    "independent_verifier_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "frozen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assurance_tier": {
+      "enum": [
+        "MINIMUM_PILOT",
+        "FULL_CERTIFICATION"
+      ]
+    },
+    "custody_evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "git_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "profile_ref",
+    "profile_digest",
+    "blueprint_package_digest",
+    "holdout_commitment_ref",
+    "commitment_artifact_digest",
+    "package_index_algorithm",
+    "independent_verifier_id",
+    "frozen_at",
+    "assurance_tier",
+    "custody_evidence_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/sbes/core/1.0.0/freeze-receipt.schema.json",
+  "title": "SBES core freeze-receipt",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assurance_tier": {
+            "const": "FULL_CERTIFICATION"
+          }
+        },
+        "required": [
+          "assurance_tier"
+        ]
+      },
+      "then": {
+        "required": [
+          "signature_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assurance_tier": {
+            "const": "MINIMUM_PILOT"
+          }
+        },
+        "required": [
+          "assurance_tier"
+        ]
+      },
+      "then": {
+        "required": [
+          "git_revision"
+        ]
+      }
+    }
+  ]
+}
