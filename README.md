@@ -46,4 +46,4 @@ Open an issue with the document name and section number.
 
 ## License
 
-No license has been chosen yet. Until a license file is added, default copyright applies.
+This repository is licensed under the [MIT License](LICENSE). You can use, copy, modify, merge, publish, distribute, sublicense, and sell the framework and its schemas, including in commercial products. If you reuse or extend it, you must keep the copyright and permission notices and credit Palgu.

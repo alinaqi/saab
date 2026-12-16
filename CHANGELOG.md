@@ -8,6 +8,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com).
 
 - SBES v2.1 draft, BCRP v1.1 draft and SBES Core Schemas v1.0.0, as the first public release of the Software as a Blueprint framework by Palgu.
 - README introducing the framework.
+- MIT License, so the framework can be reused and extended while keeping credit to Palgu.
 
 ### Changed
 
