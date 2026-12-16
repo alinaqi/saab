@@ -1,6 +1,6 @@
 # SBES Core Schemas 1.0.0 (draft)
 
-Published by [Palgu](https://palgu.ai) as part of [Software as a Blueprint](../README.md).
+Published by [Palgu](https://palgu.ai) as part of [Software as a Blueprint](../README.md). Licensed under [MIT](LICENSE).
 
 Offline JSON Schema Draft 2020-12 bundle for the SBES 2.1 / BCRP 1.1 **v0** milestone. It contains 11 record schemas: authorization manifest, blueprint manifest, evidence, claim, requirement, scenario, test projection, verification profile, hold-out commitment, external freeze receipt, external release overlay. All use strict closed objects, stable record IDs, exact `schema_version`, explicit epistemic/visibility/assurance states and `sha256:<hex>` digests. Logical `$id` URIs use the reserved `.invalid` domain deliberately; these are vendorable offline artifacts, not published endpoints. Version the actual schema files when publishing. JSON is used for validation; YAML must first be parsed safely and converted to equivalent JSON.
 

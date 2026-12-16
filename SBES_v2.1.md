@@ -4,6 +4,7 @@
 **Date:** 2026-12-16  
 **Status:** Proposed open specification for Software as a Blueprint (SaaB)  
 **Published by:** [Palgu](https://palgu.ai)  
+**License:** [MIT](LICENSE)  
 **Working name:** SBES / Software Blueprint Extraction Standard
 
 **Revision 2.1:** Resolves immutable-package/release-overlay separation, assigns independent hold-out authorship and custody, clarifies diagnostic scoring versus per-dimension gates, adds lean pilot profile and versioned JSON Schema core bundle.

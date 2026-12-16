@@ -3,6 +3,7 @@
 **Version:** 1.1 draft  
 **Date:** 2026-12-16  
 **Published by:** [Palgu](https://palgu.ai)  
+**License:** [MIT](LICENSE)  
 **Standard:** [Software Blueprint Extraction Standard (SBES) v2.1](SBES_v2.1.md)  
 **Reference extractor:** Palgu Blueprint Agent (implementation not yet published in this repository)  
 **Status:** Proposed open verification profile; requires implementation and empirical calibration.  
